@@ -90,7 +90,8 @@ h1 {
 .save { color: var(--good); font-size: 13px; font-weight: 500; min-height: 1em; }
 .view { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
-.days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 480px) { .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .day {
   appearance: none;
   border: 1px solid var(--line);
@@ -334,7 +335,8 @@ h2 { font: 600 18px/1.2 var(--font-display); letter-spacing: 0.06em; text-transf
   var DEFAULT_PLAN = { days: [
     { id: 'd1', wd: 'Пн', name: 'Грудь · трицепс · плечи', ex: ['Жим штанги лёжа', 'Жим гантелей на наклонной', 'Жим гантелей сидя', 'Махи гантелей в стороны', 'Разгибания на трицепс (блок)'] },
     { id: 'd2', wd: 'Ср', name: 'Спина · бицепс · пресс', ex: ['Подтягивания', 'Тяга штанги в наклоне', 'Тяга нижнего блока', 'Подъём штанги на бицепс', 'Скручивания'] },
-    { id: 'd3', wd: 'Пт', name: 'Ноги · руки', ex: ['Приседания со штангой', 'Румынская тяга', 'Жим ногами', 'Подъём на носки', 'Молотковые сгибания', 'Французский жим'] }
+    { id: 'd3', wd: 'Пт', name: 'Ноги · руки', ex: ['Приседания со штангой', 'Румынская тяга', 'Жим ногами', 'Подъём на носки', 'Молотковые сгибания', 'Французский жим'] },
+    { id: 'd4', wd: 'Сб', name: 'Кардио · выход силой · средняя дельта', ex: ['Лёгкое кардио, минут', 'Выход силой', 'Махи гантелей в стороны'] }
   ] };
   var S = { plan: clone(DEFAULT_PLAN), sessions: {}, body: {} };
   var ui = { tab: 'train', date: today(), dayId: 'd1', editing: false, progEx: null };
@@ -874,6 +876,7 @@ h2 { font: 600 18px/1.2 var(--font-display); letter-spacing: 0.06em; text-transf
     if (data) {
       var n = normalise(data);
       if (n.plan && n.plan.days && n.plan.days.length) S.plan = n.plan;
+      if (!S.plan.days.some(function (d) { return d.id === 'd4'; })) S.plan.days.push(clone(DEFAULT_PLAN.days[3]));
       S.sessions = n.sessions;
       S.body = n.body;
     }
